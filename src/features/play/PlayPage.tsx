@@ -234,12 +234,13 @@ export function PlayPage() {
     [bump, runEngineTurn],
   );
 
+  // 'booting' must NOT block the player: the engine takes a moment to load, and a slow or blocked
+  // worker should never freeze the board. Only an in-flight engine search blocks input.
   const humanTurn =
     !manualResult &&
     !game.status().over &&
     game.turn() === playerColor &&
-    engineState !== 'thinking' &&
-    engineState !== 'booting';
+    engineState !== 'thinking';
 
   const handleSquareClick = (square: Square) => {
     if (!humanTurn) return;

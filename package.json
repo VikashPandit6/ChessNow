@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "ChessNow \u2014 a fast, elegant chess app with a built-in engine, clocks, puzzles and PGN support.",
+  "description": "ChessNow — a fast, elegant chess app with a built-in engine, clocks, puzzles and PGN support.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -20,10 +20,13 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
