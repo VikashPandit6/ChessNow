@@ -1,0 +1,38 @@
+{
+  "sampleId": "sample-02",
+  "status": "verified",
+  "platform": "chess.com",
+  "device": "desktop",
+  "theme": "green",
+  "pieceSet": "neo",
+  "orientation": "white-bottom",
+  "image": {
+    "file": "screenshot.png",
+    "width": 2370,
+    "height": 1456,
+    "format": "png",
+    "kind": "screen-capture"
+  },
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5P2/PPPP2PP/RNBQKBNR w KQkq - 1 3",
+  "sideToMove": "white",
+  "expectedPieceCount": 32,
+  "pieceCounts": { "white": 16, "black": 16 },
+  "fenFields": {
+    "placement": "verified",
+    "sideToMove": "verified",
+    "castling": "verified",
+    "enPassant": "verified",
+    "moveCounters": "verified"
+  },
+  "verification": {
+    "source": "rendered board plus the visible move list '1. e4 e5 2. f3 Nc6'",
+    "method": "board transcribed square by square, then cross-checked against the move list: 1.e4 e5 2.f3 Nc6. No king or rook has moved, so castling rights and en-passant availability (-, since the last move was a knight move) are established by the move list rather than assumed.",
+    "verifiedBy": "fixture author",
+    "date": "2026-12-08"
+  },
+  "boardRegion": { "x": 410, "y": 118, "width": 1185, "height": 1219, "approximate": true, "tolerancePx": 12 },
+  "capabilities": ["board-detection", "grid", "orientation", "piece-recognition", "exact-position", "fen-roundtrip"],
+  "difficulty": "easy",
+  "tags": ["middlegame-entry", "last-move-highlight", "no-occlusion"],
+  "notes": "Exercises last-move highlighting (a8 / c6) which must NOT be read as piece presence, and a non-start position (2...Nc6 played)."
+}

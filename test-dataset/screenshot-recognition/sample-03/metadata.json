@@ -1,0 +1,39 @@
+{
+  "sampleId": "sample-03",
+  "status": "unverified",
+  "platform": "chess.com",
+  "device": "mobile",
+  "theme": "green",
+  "pieceSet": "neo",
+  "orientation": "white-bottom",
+  "image": {
+    "file": "screenshot.png",
+    "width": 1600,
+    "height": 1600,
+    "format": "png",
+    "kind": "photograph-of-screen"
+  },
+  "fen": null,
+  "sideToMove": null,
+  "expectedPieceCount": null,
+  "pieceCounts": null,
+  "fenFields": {
+    "placement": "unverified",
+    "sideToMove": "unverified",
+    "castling": "unverified",
+    "enPassant": "unverified",
+    "moveCounters": "unverified"
+  },
+  "verification": {
+    "source": "none — deliberately not recorded",
+    "method": "Board is photographed by a second camera at roughly 12 degrees of rotation with a hand occluding the a/b files near ranks 1-2. Piece columns cannot be mapped to files with the certainty required for ground truth, so no FEN is asserted here. Using a guessed FEN as ground truth would corrupt every accuracy metric computed from this dataset.",
+    "verifiedBy": null,
+    "date": "2026-12-08"
+  },
+  "boardRegion": { "x": 390, "y": 335, "width": 1055, "height": 880, "approximate": true, "tolerancePx": 60 },
+  "capabilities": ["board-detection", "orientation", "occlusion-handling", "skew-handling"],
+  "capabilitiesExcluded": ["piece-recognition", "exact-position", "fen-roundtrip"],
+  "difficulty": "hard",
+  "tags": ["photo-of-screen", "perspective-skew", "finger-occlusion", "glare", "partial-board-visibility"],
+  "notes": "Robustness fixture. Use for board-detection and orientation metrics, and as the canonical case where the solver must route the user to the correction UI instead of presenting a confident FEN. To promote this sample to 'verified', a human must confirm all 64 squares in the solver's correction editor and store the confirmed FEN here."
+}
