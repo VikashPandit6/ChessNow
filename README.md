@@ -6,8 +6,9 @@ An AI-powered chess ecosystem: play Stockfish at calibrated strengths, solve tac
 through an interactive academy, analyse any position — including one recovered from a screenshot —
 and understand *why* a move is good.
 
-**Current status: Phase 0 — architecture complete, awaiting product-owner approval.**
-No application code has been written yet, by design. See `docs/FEATURE-STATUS.md` for the honest
+**Current status: Phase 3 — playable against Stockfish in the browser.**
+Rules, engine, board and game controls work and are tested. Accounts, online play, ratings, the
+screenshot-solver UI and the academy are not built yet. See `docs/FEATURE-STATUS.md` for the honest
 per-feature state (nothing is marked production ready).
 
 ---
@@ -54,14 +55,18 @@ PostgreSQL or Redis, and the project rules forbid shipping untested or simulated
 
 ## Running it
 
-Nothing to run yet — Phase 0 is documentation only. From Phase 1 onward:
+Requires **Node 22.12+** (Vite 8 + Vitest 5). Stockfish ships in `public/engine/`, so nothing else
+is downloaded at runtime.
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm test         # unit tests (Vitest)
-npm run build    # production build
+npm ci
+npm run dev        # http://localhost:5173
+npm test           # 59 tests (rules, UCI protocol, engine client, DOM interaction)
+npm run verify     # dataset + typecheck + build + tests + real-engine smoke test
+npm run build      # static production build in dist/
 ```
+
+Step-by-step VS Code instructions, debugging and troubleshooting: [`docs/RUNNING.md`](docs/RUNNING.md).
 
 ## Licence
 

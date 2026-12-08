@@ -1,0 +1,68 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "dev",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": [{ "regexp": "^$" }],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE v",
+          "endsPattern": "ready in"
+        }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "detail": "Start the Vite dev server on http://localhost:5173"
+    },
+    {
+      "label": "test",
+      "type": "npm",
+      "script": "test",
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true },
+      "detail": "Run all unit and DOM tests once"
+    },
+    {
+      "label": "test:watch",
+      "type": "npm",
+      "script": "test:watch",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "detail": "Vitest in watch mode"
+    },
+    {
+      "label": "build",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": ["$tsc"],
+      "group": { "kind": "build", "isDefault": true },
+      "detail": "Typecheck and produce the production build in dist/"
+    },
+    {
+      "label": "verify",
+      "type": "npm",
+      "script": "verify",
+      "problemMatcher": [],
+      "detail": "Everything CI runs: dataset, typecheck+build, tests, real-engine smoke test"
+    },
+    {
+      "label": "dataset:validate",
+      "type": "npm",
+      "script": "dataset:validate",
+      "problemMatcher": [],
+      "detail": "Validate the screenshot-recognition ground-truth fixtures"
+    },
+    {
+      "label": "engine:smoke",
+      "type": "npm",
+      "script": "engine:smoke",
+      "problemMatcher": [],
+      "detail": "Boot the shipped Stockfish binary and speak UCI to it"
+    }
+  ]
+}

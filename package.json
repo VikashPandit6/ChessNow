@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "ChessNow — a fast, elegant chess app with a built-in engine, clocks, puzzles and PGN support.",
+  "description": "ChessNow \u2014 a fast, elegant chess app with a built-in engine, clocks, puzzles and PGN support.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -11,6 +11,7 @@
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "typecheck": "tsc -b --noEmit false --force",
+    "verify": "npm run dataset:validate && npm run build && npm test && npm run engine:smoke",
     "dataset:validate": "node tools/validate-dataset.mjs",
     "engine:smoke": "node tools/engine-smoke.mjs"
   },
@@ -30,5 +31,8 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
