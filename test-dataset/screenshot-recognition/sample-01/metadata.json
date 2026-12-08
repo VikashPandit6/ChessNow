@@ -1,0 +1,38 @@
+{
+  "sampleId": "sample-01",
+  "status": "verified",
+  "platform": "lichess",
+  "device": "desktop",
+  "theme": "wood",
+  "pieceSet": "cburnett",
+  "orientation": "white-bottom",
+  "image": {
+    "file": "screenshot.png",
+    "width": 1183,
+    "height": 760,
+    "format": "png",
+    "kind": "screen-capture"
+  },
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "sideToMove": "white",
+  "expectedPieceCount": 32,
+  "pieceCounts": { "white": 16, "black": 16 },
+  "fenFields": {
+    "placement": "verified",
+    "sideToMove": "verified",
+    "castling": "verified",
+    "enPassant": "verified",
+    "moveCounters": "verified"
+  },
+  "verification": {
+    "source": "FEN string rendered by lichess in the bottom bar of the screenshot itself",
+    "method": "read directly from the UI, cross-checked square by square against the rendered board",
+    "verifiedBy": "fixture author",
+    "date": "2026-12-08"
+  },
+  "boardRegion": { "x": 228, "y": 60, "width": 662, "height": 660, "approximate": true, "tolerancePx": 8 },
+  "capabilities": ["board-detection", "grid", "orientation", "piece-recognition", "exact-position", "fen-roundtrip"],
+  "difficulty": "easy",
+  "tags": ["start-position", "high-contrast", "no-occlusion"],
+  "notes": "Ideal baseline case: full 32-piece start position, flat screenshot, wood theme, pieces crisp, board unoccluded."
+}

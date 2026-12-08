@@ -1,0 +1,139 @@
+{
+  "datasetId": "screenshot-recognition",
+  "version": 1,
+  "created": "2026-12-08",
+  "description": "Ground-truth fixtures for evaluating CHESS NOW's screenshot-to-FEN pipeline. Only human-verified FENs are stored; a sample without a verified FEN is a robustness case, not ground truth.",
+  "groundTruthPolicy": [
+    "A FEN is recorded only when placement can be read with certainty from the image or established from visible metadata (rendered FEN widget, visible move list).",
+    "Castling, en-passant and move counters are recorded only when the image or its visible move list establishes them; otherwise the samples field is marked 'unverified' and scored as N/A rather than wrong.",
+    "Never fill a missing field with a plausible default. A guessed field silently inflates accuracy.",
+    "Recognition confidence, detected position and pass/fail belong to a test run, not to the fixture."
+  ],
+  "requiredMetadataFields": [
+    "sampleId", "status", "platform", "device", "theme", "theme", "orientation",
+    "image", "fen", "sideToMove", "expectedPieceCount", "pieceCounts", "fenFields", "verification"
+  ],
+  "samples": [
+    {
+      "sampleId": "sample-01",
+      "plannedRow": 1,
+      "platform": "lichess",
+      "device": "desktop",
+      "theme": "wood",
+      "orientation": "white-bottom",
+      "difficulty": "easy",
+      "status": "verified",
+      "fixture": "provided",
+      "path": "sample-01"
+    },
+    {
+      "sampleId": null,
+      "plannedRow": 2,
+      "platform": "lichess",
+      "device": "desktop",
+      "theme": "dark-board",
+      "orientation": "white-bottom",
+      "difficulty": "easy",
+      "status": "pending-fixture",
+      "fixture": "pending",
+      "path": null
+    },
+    {
+      "sampleId": null,
+      "plannedRow": 3,
+      "platform": "lichess",
+      "device": "mobile",
+      "theme": "default",
+      "orientation": "white-bottom",
+      "difficulty": "medium",
+      "status": "pending-fixture",
+      "fixture": "pending",
+      "path": null
+    },
+    {
+      "sampleId": "sample-02",
+      "plannedRow": 4,
+      "platform": "chess.com",
+      "device": "desktop",
+      "theme": "green",
+      "orientation": "white-bottom",
+      "difficulty": "easy",
+      "status": "verified",
+      "fixture": "provided",
+      "path": "sample-02"
+    },
+    {
+      "sampleId": null,
+      "plannedRow": 5,
+      "platform": "chess.com",
+      "device": "desktop",
+      "theme": "alternative-pieces",
+      "orientation": "white-bottom",
+      "difficulty": "hard",
+      "status": "pending-fixture",
+      "fixture": "pending",
+      "path": null
+    },
+    {
+      "sampleId": "sample-03",
+      "plannedRow": 6,
+      "platform": "chess.com",
+      "device": "mobile",
+      "theme": "green",
+      "orientation": "white-bottom",
+      "difficulty": "hard",
+      "status": "unverified",
+      "fixture": "provided",
+      "path": "sample-03",
+      "note": "Photograph of a phone screen with rotation, glare and finger occlusion. No FEN asserted; use for board-detection/orientation/occlusion metrics and for the must-route-to-correction-UI assertion."
+    },
+    {
+      "sampleId": null,
+      "plannedRow": 7,
+      "platform": "chess.com",
+      "device": "mobile",
+      "theme": "default",
+      "orientation": "black-bottom",
+      "difficulty": "medium",
+      "status": "pending-fixture",
+      "fixture": "pending",
+      "path": null
+    },
+    {
+      "sampleId": null,
+      "plannedRow": 8,
+      "platform": "lichess",
+      "device": "desktop",
+      "theme": "wood",
+      "orientation": "black-bottom",
+      "difficulty": "medium",
+      "status": "pending-fixture",
+      "fixture": "pending",
+      "path": null
+    },
+    {
+      "sampleId": null,
+      "plannedRow": 9,
+      "platform": "chess.com",
+      "device": "desktop",
+      "theme": "green",
+      "orientation": "white-bottom",
+      "difficulty": "medium",
+      "status": "pending-fixture",
+      "fixture": "pending",
+      "path": null
+    },
+    {
+      "sampleId": null,
+      "plannedRow": 10,
+      "platform": "either",
+      "device": "desktop",
+      "theme": "any",
+      "orientation": "any",
+      "difficulty": "medium",
+      "status": "pending-fixture",
+      "fixture": "pending",
+      "path": null
+    }
+  ]
+}
