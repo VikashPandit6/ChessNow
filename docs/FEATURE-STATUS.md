@@ -4,7 +4,7 @@ States: `Not started` → `In progress` → `Implemented` → `Tested` → `Prod
 "Tested" requires automated tests that run in CI. Track B rows cannot exceed `Not started` until a
 Java/Postgres runtime exists.
 
-_Last updated: Phase 1 in progress — foundation shell + vision fixture dataset._
+_Last updated: Phase 3 — playable game vs Stockfish. Backend still not implemented._
 
 ## Track A — client, engine, vision
 
@@ -14,16 +14,16 @@ _Last updated: Phase 1 in progress — foundation shell + vision fixture dataset
 | 20a | Screenshot fixture dataset (3 samples) | A | Tested | 2 verified FENs, 1 robustness case; validated in CI |
 | 20b | Dataset validator (identity/count/truth guard) | A | Tested | negative-tested: rejects fake FEN on unverified sample |
 | 2 | Design tokens + primitives + shell | A | Not started | Phase 1 |
-| 3 | Chess rules facade (chess.js) | A | Not started | Phase 2 |
-| 4 | Move history, undo/redo, clocks model | A | Not started | Phase 2 |
-| 5 | FEN import/export | A | Not started | Phase 2 |
-| 6 | PGN import/export | A | Not started | Phase 2 |
+| 3 | Chess rules facade (chess.js) | A | Tested | 25 tests: special moves, all draw rules, FEN/PGN |
+| 4 | Move history, undo/redo, clocks model | A | Implemented | history + undo done; clocks not built yet |
+| 5 | FEN import/export | A | Tested | load/export, invalid FEN rejected |
+| 6 | PGN import/export | A | Tested | replay round-trip, unreplayable PGN rejected |
 | 7 | Player self-test (checks with identity) | A | Not started | Phase 2 |
-| 8 | Stockfish WASM worker | A | Not started | verified runnable in sandbox |
-| 9 | 6 calibrated difficulty levels | A | Not started | Phase 3, gauntlet measured |
-| 10 | Board interaction (drag, tap, promote) | A | Not started | Phase 3 |
+| 8 | Stockfish WASM worker | A | Tested | real binary smoke-tested over UCI in CI |
+| 9 | 6 calibrated difficulty levels | A | Implemented | 6 presets live; calibration NOT measured yet |
+| 10 | Board interaction (drag, tap, promote) | A | Implemented | tap-to-move + promotion; drag & drop pending |
 | 11 | Clocks (bullet→rapid, increment) | A | Not started | Phase 3 |
-| 12 | Resign / draw / hint / undo | A | Not started | Phase 3 |
+| 12 | Resign / draw / hint / undo | A | Implemented | resign, hint (full strength), undo; draw agreement pending |
 | 13 | Eval bar + top-3 lines + line stepper | A | Not started | Phase 4 |
 | 14 | Tactical detectors (fork/pin/skewer/hanging…) | A | Not started | Phase 4 |
 | 15 | Templated explanations from engine facts | A | Not started | Phase 4 |

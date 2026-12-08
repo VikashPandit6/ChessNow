@@ -11,7 +11,8 @@
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "typecheck": "tsc -b --noEmit false --force",
-    "dataset:validate": "node tools/validate-dataset.mjs"
+    "dataset:validate": "node tools/validate-dataset.mjs",
+    "engine:smoke": "node tools/engine-smoke.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

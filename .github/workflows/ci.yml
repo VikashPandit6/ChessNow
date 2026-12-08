@@ -30,3 +30,7 @@ jobs:
 
       - name: Unit tests
         run: npm test
+
+      # Runs the exact Stockfish asset that ships to the browser over UCI.
+      - name: Engine smoke test
+        run: npm run engine:smoke
