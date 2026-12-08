@@ -416,3 +416,17 @@ table.facts td.num {
     transition-duration: 0.001ms !important;
   }
 }
+
+.hero--compact {
+  padding: var(--sp-4) 0 var(--sp-5);
+  gap: var(--sp-2);
+}
+
+.hero--compact .hero__title {
+  font-size: var(--step-4);
+}
+
+.hero--compact .hero__lede {
+  font-size: var(--step-0);
+  max-width: 70ch;
+}

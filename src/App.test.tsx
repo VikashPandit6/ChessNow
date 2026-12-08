@@ -1,41 +1,45 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import App from './App';
-import manifest from '../test-dataset/screenshot-recognition/manifest.json';
 
 /**
- * Smoke tests for the foundation shell. They assert facts the page actually derives from the
- * dataset manifest, so a mismatch between the UI copy and the fixtures fails the build.
+ * Render-level checks for the play screen. Server rendering exercises the same component tree
+ * without running effects, so the engine worker is never started here.
  */
-describe('App shell', () => {
+describe('App — play screen', () => {
   const html = renderToStaticMarkup(<App />);
 
-  it('renders the brand and tagline', () => {
+  it('renders the brand', () => {
     expect(html).toContain('ChessNow');
-    expect(html).toContain('Play. Learn.');
-    expect(html).toContain('Master.');
   });
 
-  it('renders no dead interactive controls', () => {
-    // Buttons/links may only exist when they do something. Today the only link is the brand.
-    const anchors = html.match(/<a\b/g) ?? [];
-    const buttons = html.match(/<button\b/g) ?? [];
-    expect(buttons.length).toBe(0);
-    expect(anchors.length).toBe(1);
+  it('renders a full 8x8 board', () => {
+    const squares = html.match(/data-square="[a-h][1-8]"/g) ?? [];
+    expect(squares).toHaveLength(64);
+    expect(new Set(squares).size).toBe(64);
   });
 
-  it('reports dataset counts that match the manifest', () => {
-    const provided = manifest.samples.filter((s) => s.fixture === 'provided').length;
-    const verified = manifest.samples.filter((s) => s.status === 'verified').length;
-    const pending = manifest.samples.filter((s) => s.fixture === 'pending').length;
-
-    expect(html).toContain(`<td class="num">${provided}</td>`);
-    expect(html).toContain(`<td class="num">${verified}</td>`);
-    expect(html).toContain(`<td class="num">${pending}</td>`);
+  it('starts from the standard position', () => {
+    expect(html).toContain('a1, white rook');
+    expect(html).toContain('e1, white king');
+    expect(html).toContain('d8, black queen');
+    expect(html).toContain('h7, black pawn');
+    expect(html).toContain('e4, empty');
   });
 
-  it('does not present any module as finished', () => {
-    expect(html).not.toMatch(/badge--ready">complete/i);
-    expect(html).toContain('Phase 1');
+  it('shows the turn and the move-list empty state', () => {
+    expect(html).toContain('White to move');
+    expect(html).toContain('No moves yet');
+  });
+
+  it('exposes the engine controls with honest labelling', () => {
+    expect(html).toContain('Choose your colour');
+    expect(html).toContain('Engine level');
+    expect(html).toContain('not measured ratings');
+  });
+
+  it('does not claim any module is complete', () => {
+    expect(html).not.toMatch(/production ready|badge--ready">complete/i);
+    expect(html).toContain('Phase 3');
   });
 });
